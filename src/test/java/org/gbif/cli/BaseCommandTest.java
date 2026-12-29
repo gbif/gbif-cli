@@ -49,6 +49,20 @@ public class BaseCommandTest {
   }
 
   @Test
+  public void testPostProcessConfigurationBeforeValidation() {
+    // foo is required, but filled in by postProcessConfiguration
+    TestBaseCommand command = new TestBaseCommand() {
+      @Override
+      protected void postProcessConfiguration() {
+        getConfigurationObject().foo = "POST";
+        getParameterObject().foo = "POST";
+      }
+    };
+    command.run();
+    assertEquals("POST", command.getConfigurationObject().foo);
+  }
+
+  @Test
   public void testIllegalFileName() {
     TestBaseCommand command = new TestBaseCommand();
     Throwable e = assertThrows(

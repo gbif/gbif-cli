@@ -83,6 +83,14 @@ public abstract class BaseCommand extends Command {
   }
 
   /**
+   * Called once configuration files and command line parameters have been read, before the objects are validated.
+   * Commands can override it to complete the configuration, e.g. with secrets read from an external store. The
+   * default implementation does nothing.
+   */
+  protected void postProcessConfiguration() {
+  }
+
+  /**
    * This method will be called when the generic parameters have been handled and configuration and parameter objects
    * have been populated.
    */
@@ -136,6 +144,7 @@ public abstract class BaseCommand extends Command {
     processCommandLineParameters(jCommander, remainingArgs.toArray(new String[remainingArgs.size()]));
 
     configureLogging(genericParameters);
+    postProcessConfiguration();
     validateObjects();
 
     doRun();
